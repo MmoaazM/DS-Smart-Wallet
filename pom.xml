@@ -62,7 +62,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.smartwallet.dssmartwallet.HelloApplication</mainClass>
+                            <mainClass>com.smartwallet.dssmartwallet.SmartWalletApplication</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
