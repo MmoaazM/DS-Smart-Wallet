@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartwallet.dssmartwallet.controllers.LoginPageController"
+            prefHeight="600.0" prefWidth="600.0"
+            styleClass="root-pane">
+
+    <!-- Link to the CSS file -->
+    <stylesheets>
+        <URL value="@../css/style.css" />
+    </stylesheets>
+
+    <!-- Main Login Card Centered on Screen -->
+    <VBox spacing="15" alignment="CENTER"
+          AnchorPane.topAnchor="50.0" AnchorPane.bottomAnchor="50.0"
+          AnchorPane.leftAnchor="150.0" AnchorPane.rightAnchor="150.0"
+          styleClass="login-card">
+
+        <Label text="Welcome Back" styleClass="login-title"/>
+
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label text="Username" styleClass="field-label"/>
+            <TextField promptText="Enter your username" styleClass="input-field"/>
+        </VBox>
+
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField promptText="Enter your password" styleClass="input-field"/>
+        </VBox>
+
+        <Button text="Login" styleClass="login-button" maxWidth="Infinity"/>
+
+    </VBox>
+
+</AnchorPane>
