@@ -86,25 +86,25 @@
                     maxWidth="Infinity"/>
 
             <!-- OR CONTINUE WITH divider -->
-            <HBox alignment="CENTER" spacing="10">
-                <Separator HBox.hgrow="ALWAYS"/>
-                <Label text="OR CONTINUE WITH" styleClass="divider-label"/>
-                <Separator HBox.hgrow="ALWAYS"/>
-            </HBox>
+<!--            <HBox alignment="CENTER" spacing="10">-->
+<!--                <Separator HBox.hgrow="ALWAYS"/>-->
+<!--                <Label text="OR CONTINUE WITH" styleClass="divider-label"/>-->
+<!--                <Separator HBox.hgrow="ALWAYS"/>-->
+<!--            </HBox>-->
 
             <!-- Social buttons -->
-            <HBox alignment="CENTER" spacing="12">
-                <Button styleClass="social-btn">
-                    <graphic>
-                        <FontIcon iconLiteral="fab-apple" iconSize="22" iconColor="#1e1b5e"/>
-                    </graphic>
-                </Button>
-                <Button styleClass="social-btn">
-                    <graphic>
-                        <FontIcon iconLiteral="fab-google" iconSize="20" iconColor="#1e1b5e"/>
-                    </graphic>
-                </Button>
-            </HBox>
+<!--            <HBox alignment="CENTER" spacing="12">-->
+<!--                <Button styleClass="social-btn">-->
+<!--                    <graphic>-->
+<!--                        <FontIcon iconLiteral="fab-apple" iconSize="22" iconColor="#1e1b5e"/>-->
+<!--                    </graphic>-->
+<!--                </Button>-->
+<!--                <Button styleClass="social-btn">-->
+<!--                    <graphic>-->
+<!--                        <FontIcon iconLiteral="fab-google" iconSize="20" iconColor="#1e1b5e"/>-->
+<!--                    </graphic>-->
+<!--                </Button>-->
+<!--            </HBox>-->
 
         </VBox>
 
