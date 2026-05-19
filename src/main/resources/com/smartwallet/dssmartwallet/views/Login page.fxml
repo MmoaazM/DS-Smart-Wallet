@@ -44,10 +44,28 @@
                 </HBox>
                 <HBox alignment="CENTER_LEFT" spacing="8" styleClass="input-wrapper">
                     <Label styleClass="input-icon" text="🔒" />
-                    <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="input-field-bare" HBox.hgrow="ALWAYS" />
+
+                    <!-- Hidden when eye is ON -->
+                    <PasswordField fx:id="passwordField"
+                                   promptText="Enter your password"
+                                   styleClass="input-field-bare"
+                                   HBox.hgrow="ALWAYS" />
+
+                    <!-- Shown when eye is ON (plain text) -->
+                    <TextField fx:id="toggledPassword"
+                               promptText="Enter your password"
+                               styleClass="input-field-bare"
+                               HBox.hgrow="ALWAYS"
+                               visible="false"
+                               managed="false" />
+
                     <Label fx:id="eyeToggle" styleClass="eye-icon" text="👁" />
                 </HBox>
             </VBox>
+
+            <!-- Status message label -->
+            <Label fx:id="statusLabel" maxWidth="Infinity" wrapText="true"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold;" />
 
             <!-- Sign In Button -->
             <Button fx:id="loginBtn" maxWidth="Infinity" styleClass="signin-button" text="Sign In  " />
