@@ -7,8 +7,8 @@
 
 <StackPane xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
-           fx:controller="com.smartwallet.dssmartwallet.controllers.LoginPageController"
-           prefHeight="780.0" prefWidth="500.0"
+           fx:controller="com.smartwallet.dssmartwallet.controllers.RegisterPageController"
+           prefHeight="700.0" prefWidth="500.0"
            styleClass="root-pane">
 
     <stylesheets>
