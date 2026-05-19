@@ -1,6 +1,7 @@
 module com.smartwallet.dssmartwallet {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens com.smartwallet.dssmartwallet to javafx.fxml;
