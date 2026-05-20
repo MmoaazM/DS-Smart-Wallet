@@ -59,7 +59,7 @@
                                visible="false"
                                managed="false" />
 
-                    <Label fx:id="eyeToggle" styleClass="eye-icon" text="👁" />
+                    <Label fx:id="eyeToggle" styleClass="eye-icon" text="🙈" />
                 </HBox>
             </VBox>
 
