@@ -2,12 +2,13 @@ package com.smartwallet.dssmartwallet.services;
 
 public class AuthenticationService {
     /// attributes
-    /// get in private instance of the data base to deal with
+    /// get in private instance of the database to deal with
 
 
     /// login
-    public boolean login()
-    {
+    public boolean login(String email,String password) {
+
+
         return true;
     }
 
