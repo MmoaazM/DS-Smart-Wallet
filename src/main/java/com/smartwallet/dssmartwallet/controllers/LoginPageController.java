@@ -111,7 +111,7 @@ public class LoginPageController implements Initializable {
     private void navigateToRegister() {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/smartwallet/dssmartwallet/views/Register page.fxml")
+                    getClass().getResource("/com/smartwallet/dssmartwallet/views/RegisterPage.fxml")
             );
             Stage stage = (Stage) emailField.getScene().getWindow();
             stage.setScene(new Scene(loader.load()));
@@ -123,7 +123,7 @@ public class LoginPageController implements Initializable {
 
     private void navigateToHome(){
         try{
-            FXMLLoader loader= new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/Register page.fxml"));   /// should be changed in the future
+            FXMLLoader loader= new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/RegisterPage.fxml"));   /// should be changed in the future
             Stage stage= (Stage) emailField.getScene().getWindow();
             stage.setScene(new Scene(loader.load()));
             stage.show();
