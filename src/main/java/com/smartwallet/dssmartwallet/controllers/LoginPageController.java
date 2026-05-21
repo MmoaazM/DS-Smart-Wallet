@@ -12,6 +12,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import org.kordamp.ikonli.javafx.FontIcon;
 
 
 import java.io.IOException;
@@ -25,7 +26,7 @@ public class LoginPageController implements Initializable {
 
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
-    @FXML private Label eyeToggle;
+    @FXML private FontIcon eyeToggle;
     @FXML private Label statusLabel;
     @FXML private Button loginBtn;
     @FXML private Label GoToRegister;
@@ -96,7 +97,7 @@ public class LoginPageController implements Initializable {
         toggledPassword.setVisible(isVisible);
         toggledPassword.setManaged(isVisible);
 
-        eyeToggle.setText(isVisible ? "👁":"🙈" );
+        eyeToggle.setIconLiteral(isVisible ? "fas-eye" : "fas-eye-slash" );
     }
 
 
