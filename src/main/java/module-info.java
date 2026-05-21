@@ -3,6 +3,7 @@ module com.smartwallet.dssmartwallet {
     requires javafx.fxml;
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.ikonli.fontawesome5;
+    requires java.desktop;
 
 
     opens com.smartwallet.dssmartwallet to javafx.fxml;

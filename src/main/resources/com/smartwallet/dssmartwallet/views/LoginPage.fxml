@@ -28,10 +28,13 @@
 
             <!-- Email field -->
             <VBox spacing="6">
-                <Label styleClass="field-label" text="EMAIL ADDRESS" />
-                <HBox alignment="CENTER_LEFT" spacing="8" styleClass="input-wrapper">
-                    <Label styleClass="input-icon" text="✉" />
-                    <TextField fx:id="emailField" promptText="name@example.com" styleClass="input-field-bare" HBox.hgrow="ALWAYS" />
+                <Label text="EMAIL ADDRESS" styleClass="field-label"/>
+                <HBox styleClass="input-wrapper" alignment="CENTER_LEFT" spacing="8">
+                    <FontIcon iconLiteral="fas-envelope" iconSize="15" iconColor="#8888b0"/>
+                    <TextField fx:id="emailField"
+                               promptText="name@example.com"
+                               styleClass="input-field-bare"
+                               HBox.hgrow="ALWAYS"/>
                 </HBox>
             </VBox>
 
@@ -59,7 +62,7 @@
                                visible="false"
                                managed="false" />
 
-                    <Label fx:id="eyeToggle" styleClass="eye-icon" text="👁" />
+                    <FontIcon fx:id="eyeToggle" iconLiteral="fas-eye-slash" iconSize="15" iconColor="#8888b0" styleClass="eye-icon"/>
                 </HBox>
             </VBox>
 
@@ -98,7 +101,7 @@
         <!-- ── Footer ── -->
         <HBox alignment="CENTER" spacing="4" styleClass="footer-row">
             <Label styleClass="footer-text" text="Don't have an account?" />
-            <Label styleClass="create-link" text="Create Account" />
+            <Label fx:id="GoToRegister" styleClass="create-link" text="Create Account" onMouseClicked="#navigateToRegister" />
         </HBox>
 
     </VBox>

@@ -1,41 +1,94 @@
 package com.smartwallet.dssmartwallet.controllers;
 
+import com.smartwallet.dssmartwallet.services.AuthenticationService;
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+import org.kordamp.ikonli.javafx.FontIcon;
 
+
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+
 public class LoginPageController implements Initializable {
+
+   private AuthenticationService AuthService;
 
     @FXML private TextField emailField;
     @FXML private PasswordField passwordField;
-    @FXML private Label eyeToggle;
+    @FXML private FontIcon eyeToggle;
     @FXML private Label statusLabel;
     @FXML private Button loginBtn;
+    @FXML private Label GoToRegister;
 
     @FXML private TextField toggledPassword;
     private boolean isVisible=false;
 
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        AuthService=new AuthenticationService();
         toggledPassword.textProperty()
                 .bindBidirectional(passwordField.textProperty());
 
         eyeToggle.setOnMouseClicked(e -> toggleVisibility());
-        loginBtn.setOnAction(e -> login());
+        loginBtn.setOnAction(e -> handleLogin());
     }
 
-    /// Login Function here
-    private void  login(){
 
+    /// ------------------------------------------ Main login function -------------------------------------------------
+    private void handleLogin(){
+        String email = emailField.getText().trim();
+        String password=passwordField.getText();
+
+        if(email.isEmpty() || password.isEmpty()){
+            showStatus("Name or Password are empty !",false);
+            return;
+        }
+
+        if(!isValidEmail(email)){
+            showStatus("The Email is Incorrect",false);
+            return;
+        }
+
+        if(!AuthService.login(email,password)){
+            showStatus("Sign in Failed , Email or Password is incorrect",false);
+            return ;
+        }
+
+        showStatus("Login Successfully ...",true);
+        loginBtn.setDisable(true);
+
+        PauseTransition pause = new PauseTransition(Duration.seconds(2));
+        pause.setOnFinished(e -> navigateToHome());
+        pause.play();
     }
 
-    ///--------------- change the visibility of the text in password ------------------
+    ///------------------------------------------- Helper Functions ----------------------------------------------------
+    private void showStatus(String message,boolean isSuccess){
+        statusLabel.setText(message);
+        statusLabel.setStyle(
+                "-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: "
+                        + (isSuccess ? "#2e7d32;" : "#c62828;")
+        );
+    }
+
+    private boolean isValidEmail(String email) {
+        return email.contains("@") && email.contains(".");
+    }
+
+
+    ///-------------------------------- change the visibility of the text in password ----------------------------------
     private void toggleVisibility() {
         isVisible = !isVisible;
 
@@ -44,12 +97,39 @@ public class LoginPageController implements Initializable {
         toggledPassword.setVisible(isVisible);
         toggledPassword.setManaged(isVisible);
 
-        eyeToggle.setText(isVisible ? "👁":"🙈" );
+        eyeToggle.setIconLiteral(isVisible ? "fas-eye" : "fas-eye-slash" );
     }
 
 
 
     private void forgetPassword(){
 
+    }
+
+/// ------------------------------- Navigations ---------------------------------------
+@FXML
+    private void navigateToRegister() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/smartwallet/dssmartwallet/views/RegisterPage.fxml")
+            );
+            Stage stage = (Stage) emailField.getScene().getWindow();
+            stage.setScene(new Scene(loader.load()));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void navigateToHome(){
+        try{
+            FXMLLoader loader= new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/RegisterPage.fxml"));   /// should be changed in the future
+            Stage stage= (Stage) emailField.getScene().getWindow();
+            stage.setScene(new Scene(loader.load()));
+            stage.show();
+
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
 }
