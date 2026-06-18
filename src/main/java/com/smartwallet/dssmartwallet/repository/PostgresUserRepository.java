@@ -5,9 +5,13 @@ import com.smartwallet.dssmartwallet.models.User;
 import java.util.List;
 
 public class PostgresUserRepository implements IuserRepository {
-    @Override
-    public void addUser(User user) {
+    public PostgresUserRepository(DBconncection postgresConn) {
+    }
 
+    @Override
+    public User addUser(User user) {
+
+        return user;
     }
 
     @Override

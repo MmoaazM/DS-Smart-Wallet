@@ -18,7 +18,7 @@ public class User {
 
     /// Getters
     public String getPassword() {return Password;}
-    public int getID() { return ID;}
+    public String getID() { return ID;}
     public String getName() {return name;}
     public String getEmail() { return email;}
 

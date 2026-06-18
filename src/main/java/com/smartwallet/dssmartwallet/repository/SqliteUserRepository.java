@@ -8,13 +8,12 @@ import java.util.List;
 
 public class SqliteUserRepository implements IuserRepository {
 
+    private final DBconncection dbConnection;
     private String sql;
-    //connection
-    private static final String URL_connection="JDBC:sqlite:smart_wallet.db";
 
 
-    public SqliteUserRepository() throws SQLException {
-        // checking if structure is exist
+    public SqliteUserRepository(DBconncection sqliteConn) throws SQLException {
+        this.dbConnection = sqliteConn;
         checkStructure();
     }
 
@@ -22,11 +21,11 @@ public class SqliteUserRepository implements IuserRepository {
         String sql_command = "CREATE TABLE IF NOT EXISTS users (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "username TEXT NOT NULL UNIQUE, " +
-                "password TEXT NOT NULL UNIQUE, " +
+                "password TEXT NOT NULL, " +
                 "email TEXT NOT NULL" +
                 ");";
 
-        try(Connection connection = DriverManager.getConnection(URL_connection))
+        try(Connection connection = dbConnection.getConnection())
         {
         Statement statement = connection.createStatement();
         statement.execute(sql_command);
@@ -40,10 +39,10 @@ public class SqliteUserRepository implements IuserRepository {
     }
 
     @Override
-    public void addUser(User user) {
+    public User addUser(User user) throws SQLException {
 
         sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
-        try(Connection conn = DriverManager.getConnection(URL_connection);
+        try(Connection conn = dbConnection.getConnection();
             PreparedStatement pstatement = conn.prepareStatement(sql))
         {
             pstatement.setString(1,user.getName());
@@ -59,13 +58,15 @@ public class SqliteUserRepository implements IuserRepository {
             System.err.println(" Error updating user: " + e.getMessage());
         }
 
+        return user;
     }
 
     @Override
-    public void deleteUserbyid(int  id) {
+    public void deleteUserbyid(int  id){
+
         sql = "DELETE FROM users WHERE id = ?";
 
-        try (Connection connection = DriverManager.getConnection(URL_connection);
+        try (Connection connection = dbConnection.getConnection();
              PreparedStatement pstatement = connection.prepareStatement(sql)) {
             pstatement.setInt(1, id);
             pstatement.executeUpdate();
@@ -81,13 +82,13 @@ public class SqliteUserRepository implements IuserRepository {
     public void updateUserbyid(int  id, User user) {
         String sql = "UPDATE users SET username = ?, password = ?, email = ? WHERE id = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL_connection);
+        try (Connection conn = dbConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, user.getName());
             pstmt.setString(2, user.getPassword());
             pstmt.setString(3, user.getEmail());
-            pstmt.setInt(4, user.getID());
+            pstmt.setInt(4, id);
 
             pstmt.executeUpdate();
             System.out.println("✅ User updated successfully!");
@@ -97,21 +98,23 @@ public class SqliteUserRepository implements IuserRepository {
     }
 
     @Override
-    public User getUserByid(int id) {
+    public User getUserByid(int user_id) {
         String sql = "SELECT * FROM users WHERE id = ?";
 
-        try (Connection conn = DriverManager.getConnection(URL_connection);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = dbConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql))
 
-            pstmt.setInt(1, id);
+        {
+
+            pstmt.setInt(1, user_id);
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    User user = new User();
-                    user.setID(String.valueOf(rs.getInt("id")));
-                    user.setName(rs.getString("username"));
-                    user.setPassword(rs.getString("password"));
-                    user.setEmail(rs.getString("email"));
-                    return user;
+                    User user1 = new User();
+                    user1.setID(String.valueOf(rs.getInt("id")));
+                    user1.setName(rs.getString("username"));
+                    user1.setPassword(rs.getString("password"));
+                    user1.setEmail(rs.getString("email"));
+                    return user1;
                 }
             }
         } catch (SQLException e) {
@@ -125,7 +128,7 @@ public class SqliteUserRepository implements IuserRepository {
         List<User> userList = new ArrayList<>();
         String sql = "SELECT * FROM users";
 
-        try (Connection conn = DriverManager.getConnection(URL_connection);
+        try (Connection conn = dbConnection.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
