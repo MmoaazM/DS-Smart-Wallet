@@ -14,11 +14,8 @@ import java.sql.SQLException;
 
 public class SmartWalletApplication extends Application {
     @Override
-    public void start(Stage stage) throws IOException, SQLException {
-
-        IuserRepository userRepository =  UserRepositoryFactory.getUserRepository(DBtype.SQLITE);
-
-        FXMLLoader fxmlLoader = new FXMLLoader(SmartWalletApplication.class.getResource("/com/smartwallet/dssmartwallet/views/Login page.fxml"));
+    public void start(Stage stage) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(SmartWalletApplication.class.getResource("Login Page.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
         stage.setTitle("Hello!");
         stage.setScene(scene);
