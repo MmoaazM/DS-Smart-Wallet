@@ -97,6 +97,8 @@ public class SqliteUserRepository implements IuserRepository {
         }
     }
 
+
+
     @Override
     public User getUserByid(int user_id) {
         String sql = "SELECT * FROM users WHERE id = ?";
@@ -114,6 +116,7 @@ public class SqliteUserRepository implements IuserRepository {
                     user1.setName(rs.getString("username"));
                     user1.setPassword(rs.getString("password"));
                     user1.setEmail(rs.getString("email"));
+                    System.out.println(user1);
                     return user1;
                 }
             }
@@ -143,6 +146,7 @@ public class SqliteUserRepository implements IuserRepository {
         } catch (SQLException e) {
             System.err.println(" Error fetching users list: " + e.getMessage());
         }
+        System.out.println("fetching users successfully");
         return userList;
     }
 }

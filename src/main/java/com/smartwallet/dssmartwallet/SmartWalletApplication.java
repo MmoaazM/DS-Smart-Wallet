@@ -1,5 +1,6 @@
 package com.smartwallet.dssmartwallet;
 
+import com.smartwallet.dssmartwallet.models.User;
 import com.smartwallet.dssmartwallet.repository.DBtype;
 import com.smartwallet.dssmartwallet.repository.IuserRepository;
 import com.smartwallet.dssmartwallet.repository.SqliteUserRepository;
@@ -15,6 +16,7 @@ import java.sql.SQLException;
 public class SmartWalletApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException, SQLException {
+
 
         FXMLLoader fxmlLoader = new FXMLLoader(SmartWalletApplication.class.getResource("views/LoginPage.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
