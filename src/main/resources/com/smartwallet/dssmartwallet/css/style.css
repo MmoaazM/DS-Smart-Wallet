@@ -1,53 +1,197 @@
-/* Modern, soft background for the entire window */
+/* ═══════════════════════════════════════════
+   DS-Smart-Wallet  –  BitPocket Login Theme
+   ═══════════════════════════════════════════ */
+
+/* ── Root / background ── */
 .root-pane {
-    -fx-background-color: #f4f6f9;
+    -fx-background-color: #eef0f8;
 }
 
-/* White card wrapper for the form elements */
+/* ── Outer wrapper – centres all content vertically ── */
+.outer-wrapper {
+    -fx-padding: 40 0 30 0;
+    -fx-alignment: TOP_CENTER;
+}
+
+/* ── App icon circle ── */
+.app-icon-bg {
+    -fx-background-color: #3b35c3;
+    -fx-background-radius: 18px;
+    -fx-padding: 14px;
+    -fx-min-width:  64px;
+    -fx-min-height: 64px;
+    -fx-max-width:  64px;
+    -fx-max-height: 64px;
+}
+
+.app-icon-glyph {
+    -fx-font-size: 28px;
+    -fx-text-fill: white;
+}
+
+/* ── App name ── */
+.app-name {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e1b5e;
+    -fx-padding: 10 0 2 0;
+}
+
+/* ── Subtitle ── */
+.app-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b6b90;
+    -fx-padding: 0 0 20 0;
+}
+
+/* ── White login card ── */
 .login-card {
     -fx-background-color: #ffffff;
-    -fx-padding: 30px;
-    -fx-background-radius: 8px;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+    -fx-background-radius: 16px;
+    -fx-padding: 28px;
+    -fx-min-width: 340px;
+    -fx-max-width: 360px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 16, 0, 0, 4);
 }
 
-/* Big bold title */
-.login-title {
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #333333;
-    -fx-padding: 0 0 10 0;
-}
-
-/* Small labels above text fields */
+/* ── Small uppercase field labels ── */
 .field-label {
-    -fx-font-size: 12px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-text-fill: #666666;
+    -fx-text-fill: #5a5a7a;
+    -fx-letter-spacing: 0.8;
 }
 
-/* Styled text input fields */
-.input-field {
-    -fx-background-color: #ffffff;
-    -fx-border-color: #cccccc;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-padding: 8px;
-    -fx-font-size: 14px;
+/* ── Shared input wrapper (border + rounding) ── */
+.input-wrapper {
+    -fx-background-color: #f0f2fa;
+    -fx-border-color: #d8daf0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 0 10 0 10;
+    -fx-min-height: 44px;
 }
 
-/* Vibrant blue login button */
-.login-button {
-    -fx-background-color: #4a90e2;
-    -fx-text-fill: white;
+.input-wrapper:focused-within {
+    -fx-border-color: #3b35c3;
+}
+
+/* ── Borderless text/password field inside the wrapper ── */
+.input-field-bare {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
     -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-padding: 10px;
-    -fx-background-radius: 4px;
+    -fx-text-fill: #1e1b5e;
+    -fx-prompt-text-fill: #a0a0c0;
+    -fx-padding: 0;
+}
+
+/* ── Icon labels inside fields ── */
+.input-icon {
+    -fx-font-size: 15px;
+    -fx-text-fill: #8888b0;
+}
+
+.eye-icon {
+    -fx-font-size: 15px;
+    -fx-text-fill: #8888b0;
     -fx-cursor: hand;
 }
 
-/* Hover effect to make the button feel interactive */
-.login-button:hover {
-    -fx-background-color: #357abd;
+/* ── Forgot password link ── */
+.forgot-link {
+    -fx-font-size: 12px;
+    -fx-text-fill: #3b35c3;
+    -fx-cursor: hand;
+}
+
+/* ── Primary Sign In button ── */
+.signin-button {
+    -fx-background-color: #2e28b0;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 13px 0;
+    -fx-cursor: hand;
+}
+
+.signin-button:hover {
+    -fx-background-color: #3b35c3;
+}
+
+.signin-button:pressed {
+    -fx-background-color: #221d8a;
+}
+
+/* ── OR CONTINUE WITH label ── */
+.divider-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #a0a0c0;
+    -fx-font-weight: bold;
+}
+
+/* ── Biometric button ── */
+.biometric-button {
+    -fx-background-color: #eef0fa;
+    -fx-text-fill: #2e28b0;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 0;
+    -fx-cursor: hand;
+    -fx-border-color: #d8daf0;
+    -fx-border-radius: 10px;
+}
+
+.biometric-button:hover {
+    -fx-background-color: #e2e4f4;
+}
+
+/* ── Small icon-only buttons ── */
+.icon-btn {
+    -fx-background-color: #f0f2fa;
+    -fx-border-color: #d8daf0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 18px;
+    -fx-min-width: 50px;
+    -fx-min-height: 44px;
+    -fx-cursor: hand;
+}
+
+.icon-btn:hover {
+    -fx-background-color: #e2e4f4;
+}
+
+/* ── Footer row ── */
+.footer-row {
+    -fx-padding: 18 0 0 0;
+}
+
+.footer-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b6b90;
+}
+
+.create-link {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e28b0;
+    -fx-cursor: hand;
+}
+
+.social-btn {
+    -fx-background-color: #f0f2fa;
+    -fx-border-color: #d8daf0;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-min-width: 52px;
+    -fx-min-height: 46px;
+    -fx-cursor: hand;
+}
+
+.social-btn:hover {
+    -fx-background-color: #e2e4f4;
+    -fx-border-color: #3b35c3;
 }

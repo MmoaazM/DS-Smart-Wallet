@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.smartwallet.dssmartwallet.controllers.RegisterPageController"
+           prefHeight="700.0" prefWidth="500.0"
+           styleClass="root-pane">
+
+    <stylesheets>
+        <URL value="@../css/style.css" />
+    </stylesheets>
+
+    <VBox alignment="TOP_CENTER" spacing="0" styleClass="outer-wrapper">
+
+        <!-- ── App Icon ── -->
+        <StackPane styleClass="app-icon-bg" maxWidth="64" maxHeight="64">
+            <FontIcon iconLiteral="fas-wallet" iconSize="28" iconColor="white"/>
+        </StackPane>
+
+        <!-- ── App Name & Subtitle ── -->
+        <Label text="BitPocket" styleClass="app-name"/>
+        <Label text="Create your free account" styleClass="app-subtitle"/>
+
+        <!-- ── Register Card ── -->
+        <VBox spacing="16" styleClass="login-card">
+
+            <!-- Full Name -->
+            <VBox spacing="6">
+                <Label text="FULL NAME" styleClass="field-label"/>
+                <HBox styleClass="input-wrapper" alignment="CENTER_LEFT" spacing="8">
+                    <FontIcon iconLiteral="fas-user" iconSize="15" iconColor="#8888b0"/>
+                    <TextField fx:id="nameField"
+                               promptText="John Doe"
+                               styleClass="input-field-bare"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Email -->
+            <VBox spacing="6">
+                <Label text="EMAIL ADDRESS" styleClass="field-label"/>
+                <HBox styleClass="input-wrapper" alignment="CENTER_LEFT" spacing="8">
+                    <FontIcon iconLiteral="fas-envelope" iconSize="15" iconColor="#8888b0"/>
+                    <TextField fx:id="emailField"
+                               promptText="name@example.com"
+                               styleClass="input-field-bare"
+                               HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Password -->
+            <VBox spacing="6">
+                <Label text="PASSWORD" styleClass="field-label"/>
+                <HBox styleClass="input-wrapper" alignment="CENTER_LEFT" spacing="8">
+                    <FontIcon iconLiteral="fas-lock" iconSize="15" iconColor="#8888b0"/>
+                    <PasswordField fx:id="passwordField"
+                                   promptText="Create a password"
+                                   styleClass="input-field-bare"
+                                   HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="toggledPassword"
+                               promptText="Create a password"
+                               styleClass="input-field-bare"
+                               HBox.hgrow="ALWAYS"
+                               visible="false"
+                               managed="false"/>
+                    <FontIcon fx:id="eyeToggle1" iconLiteral="fas-eye-slash" iconSize="15" iconColor="#8888b0" styleClass="eye-icon"/>
+                </HBox>
+            </VBox>
+
+            <!-- Confirm Password -->
+            <VBox spacing="6">
+                <Label text="CONFIRM PASSWORD" styleClass="field-label"/>
+                <HBox styleClass="input-wrapper" alignment="CENTER_LEFT" spacing="8">
+                    <FontIcon iconLiteral="fas-lock" iconSize="15" iconColor="#8888b0"/>
+                    <PasswordField fx:id="confirmPasswordField"
+                                   promptText="Repeat your password"
+                                   styleClass="input-field-bare"
+                                   HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="toggledConfirmPassword"
+                               promptText="Create a password"
+                               styleClass="input-field-bare"
+                               HBox.hgrow="ALWAYS"
+                               visible="false"
+                               managed="false"/>
+                    <FontIcon fx:id="eyeToggle2" iconLiteral="fas-eye-slash" iconSize="15" iconColor="#8888b0" styleClass="eye-icon"/>
+                </HBox>
+            </VBox>
+
+            <Label fx:id="statusLabel" maxWidth="Infinity" wrapText="true"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold;" />
+
+            <!-- Create Account Button -->
+            <Button fx:id="registerBtn"
+                    text="Create Account  "
+                    styleClass="signin-button"
+                    maxWidth="Infinity"/>
+
+            <!-- OR CONTINUE WITH divider -->
+<!--            <HBox alignment="CENTER" spacing="10">-->
+<!--                <Separator HBox.hgrow="ALWAYS"/>-->
+<!--                <Label text="OR CONTINUE WITH" styleClass="divider-label"/>-->
+<!--                <Separator HBox.hgrow="ALWAYS"/>-->
+<!--            </HBox>-->
+
+            <!-- Social buttons -->
+<!--            <HBox alignment="CENTER" spacing="12">-->
+<!--                <Button styleClass="social-btn">-->
+<!--                    <graphic>-->
+<!--                        <FontIcon iconLiteral="fab-apple" iconSize="22" iconColor="#1e1b5e"/>-->
+<!--                    </graphic>-->
+<!--                </Button>-->
+<!--                <Button styleClass="social-btn">-->
+<!--                    <graphic>-->
+<!--                        <FontIcon iconLiteral="fab-google" iconSize="20" iconColor="#1e1b5e"/>-->
+<!--                    </graphic>-->
+<!--                </Button>-->
+<!--            </HBox>-->
+
+        </VBox>
+
+        <!-- ── Footer ── -->
+        <HBox alignment="CENTER" spacing="4" styleClass="footer-row">
+            <Label text="Already have an account?" styleClass="footer-text"/>
+            <Label fx:id="signInLink" text="Sign In" styleClass="create-link" onMouseClicked="#navigateToLogin"/>
+        </HBox>
+
+    </VBox>
+</StackPane>
