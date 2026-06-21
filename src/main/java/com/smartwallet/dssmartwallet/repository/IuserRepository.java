@@ -9,5 +9,6 @@ public interface IuserRepository {
     void deleteUserbyid(int id);
     void updateUserbyid(int id, User user);
     User getUserByid(int id);
+    User getUserByEmail(String userEmail);
     List<User> getUsers();
 }

@@ -33,6 +33,9 @@ public class PostgresUserRepository implements IuserRepository {
     }
 
     @Override
+    public User getUserByEmail(String userEmail) {return null;}
+
+    @Override
     public List<User> getUsers() {
         return List.of();
     }
