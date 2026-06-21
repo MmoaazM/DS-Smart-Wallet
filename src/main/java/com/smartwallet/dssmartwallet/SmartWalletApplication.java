@@ -13,7 +13,6 @@ import java.sql.SQLException;
 public class SmartWalletApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException, SQLException {
-
         FXMLLoader fxmlLoader = new FXMLLoader(SmartWalletApplication.class.getResource("views/LoginPage.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
         stage.setTitle("Hello!");

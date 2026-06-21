@@ -2,7 +2,7 @@ package com.smartwallet.dssmartwallet.services;
 
 import com.smartwallet.dssmartwallet.models.User;
 import com.smartwallet.dssmartwallet.repository.IuserRepository;
-
+import org.mindrot.jbcrypt.BCrypt;
 public class AuthenticationService {
     /// attributes
     /// get in private instance of the database to deal with
@@ -17,9 +17,7 @@ public class AuthenticationService {
         User user = repo.getUserByEmail(email);
         if(user == null) return false;
 
-        if(user.getPassword().equals(password)) return true;
-
-        return false;
+        return BCrypt.checkpw(password,user.getPassword());
     }
 
     /// register
@@ -30,7 +28,7 @@ public class AuthenticationService {
 
         newUser.setName(name);
         newUser.setEmail(email);
-        newUser.setPassword(password);
+        newUser.setPassword(hashingPassword(password));
 
         repo.addUser(newUser);
         return true;
@@ -41,7 +39,7 @@ public class AuthenticationService {
     /// private method to hash the password to perform some security
     private String hashingPassword(String password)
     {
-        return "";
+        return BCrypt.hashpw(password,BCrypt.gensalt(12));
     }
 
 
