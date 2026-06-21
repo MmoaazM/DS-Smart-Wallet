@@ -5,7 +5,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 public interface IuserRepository {
-    User addUser(User user) throws SQLException;
+    User addUser(User user);
     void deleteUserbyid(int id);
     void updateUserbyid(int id, User user);
     User getUserByid(int id);
