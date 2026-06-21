@@ -39,7 +39,7 @@ public class SqliteUserRepository implements IuserRepository {
     }
 
     @Override
-    public User addUser(User user) throws SQLException {
+    public User addUser(User user){
 
         sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
         try(Connection conn = dbConnection.getConnection();
