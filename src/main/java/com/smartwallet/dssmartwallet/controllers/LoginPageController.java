@@ -1,5 +1,7 @@
 package com.smartwallet.dssmartwallet.controllers;
 
+import com.smartwallet.dssmartwallet.repository.SqliteConnection;
+import com.smartwallet.dssmartwallet.repository.SqliteUserRepository;
 import com.smartwallet.dssmartwallet.services.AuthenticationService;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
@@ -17,6 +19,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 
@@ -37,7 +40,11 @@ public class LoginPageController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        AuthService=new AuthenticationService();
+        try {
+            AuthService=new AuthenticationService(new SqliteUserRepository(new SqliteConnection()));
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
         toggledPassword.textProperty()
                 .bindBidirectional(passwordField.textProperty());
 

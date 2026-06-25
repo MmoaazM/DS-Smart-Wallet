@@ -39,7 +39,7 @@ public class SqliteUserRepository implements IuserRepository {
     }
 
     @Override
-    public User addUser(User user) throws SQLException {
+    public User addUser(User user){
 
         sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
         try(Connection conn = dbConnection.getConnection();
@@ -125,6 +125,34 @@ public class SqliteUserRepository implements IuserRepository {
         }
         return null;
     }
+
+    @Override
+    public User getUserByEmail(String userEmail){
+        String sql = "SELECT * FROM users WHERE email = ?";
+
+        try (Connection conn = dbConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql))
+        {
+            pstmt.setString(1,userEmail);
+
+            try (ResultSet rs = pstmt.executeQuery()){
+                if(rs.next()){
+                    User returnedUser=new User();
+                    returnedUser.setID(String.valueOf(rs.getInt("id")));
+                    returnedUser.setEmail(userEmail);
+                    returnedUser.setName(String.valueOf(rs.getString("username")));
+                    returnedUser.setPassword(String.valueOf(rs.getString("password")));
+
+                    return returnedUser;
+                }
+
+            }
+        }catch (SQLException e){
+            System.err.println("Error fetching user by ID: " + e.getMessage());
+        }
+        return null;
+    }
+
 
     @Override
     public List<User> getUsers() {

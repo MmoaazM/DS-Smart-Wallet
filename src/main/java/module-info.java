@@ -5,7 +5,7 @@ module com.smartwallet.dssmartwallet {
     requires org.kordamp.ikonli.fontawesome5;
     requires java.desktop;
     requires java.sql;
-
+    requires jbcrypt;
 
     opens com.smartwallet.dssmartwallet to javafx.fxml;
     exports com.smartwallet.dssmartwallet;
