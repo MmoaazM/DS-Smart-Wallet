@@ -104,7 +104,22 @@ public class RegisterPageController implements Initializable {
         try{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/LoginPage.fxml"));
             Stage stage = (Stage)nameField.getScene().getWindow();
+            boolean wasMaximized = stage.isMaximized();
+            double width = stage.getWidth();
+            double height = stage.getHeight();
+            double x = stage.getX();
+            double y = stage.getY();
+
             stage.setScene(new Scene(loader.load()));
+
+            // Restore
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.setX(x);
+            stage.setY(y);
+            if (wasMaximized) {
+                stage.setMaximized(true);
+            }
             stage.show();
 
         }catch(IOException e){
@@ -116,7 +131,22 @@ public class RegisterPageController implements Initializable {
         try{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/LoginPage.fxml"));
             Stage stage = (Stage)nameField.getScene().getWindow();
+            boolean wasMaximized = stage.isMaximized();
+            double width = stage.getWidth();
+            double height = stage.getHeight();
+            double x = stage.getX();
+            double y = stage.getY();
+
             stage.setScene(new Scene(loader.load()));
+
+            // Restore
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.setX(x);
+            stage.setY(y);
+            if (wasMaximized) {
+                stage.setMaximized(true);
+            }
             stage.show();
 
         }catch(IOException e){
