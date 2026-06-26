@@ -104,6 +104,18 @@ public class LoginPageController implements Initializable {
         toggledPassword.setVisible(isVisible);
         toggledPassword.setManaged(isVisible);
 
+        if (isVisible) {
+
+            int caretPos = passwordField.getCaretPosition();
+            toggledPassword.requestFocus();
+            toggledPassword.positionCaret(caretPos);
+        } else {
+
+            int caretPos = toggledPassword.getCaretPosition();
+            passwordField.requestFocus();
+            passwordField.positionCaret(caretPos);
+        }
+
         eyeToggle.setIconLiteral(isVisible ? "fas-eye" : "fas-eye-slash" );
     }
 

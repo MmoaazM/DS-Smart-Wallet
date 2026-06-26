@@ -162,6 +162,18 @@ public class RegisterPageController implements Initializable {
         toggledPassword.setVisible(isVisiblePassword);
         toggledPassword.setManaged(isVisiblePassword);
 
+        if (isVisiblePassword) {
+            // لما ننتقل للحقل المكشوف
+            int caretPos = passwordField.getCaretPosition();
+            toggledPassword.requestFocus();
+            toggledPassword.positionCaret(caretPos);
+        } else {
+            // لما نرجع للحقل المخفي
+            int caretPos = toggledPassword.getCaretPosition();
+            passwordField.requestFocus();
+            passwordField.positionCaret(caretPos);
+        }
+
         eyeToggle1.setIconLiteral(isVisiblePassword ? "fas-eye" : "fas-eye-slash" );
     }
 
@@ -172,6 +184,18 @@ public class RegisterPageController implements Initializable {
         confirmPasswordField.setManaged(!isVisibleConfirmPassword);
         toggledConfirmPassword.setVisible(isVisibleConfirmPassword);
         toggledConfirmPassword.setManaged(isVisibleConfirmPassword);
+
+        if (isVisibleConfirmPassword) {
+            // لما ننتقل للحقل المكشوف
+            int caretPos = confirmPasswordField.getCaretPosition();
+            toggledConfirmPassword.requestFocus();
+            toggledConfirmPassword.positionCaret(caretPos);
+        } else {
+            // لما نرجع للحقل المخفي
+            int caretPos = toggledConfirmPassword.getCaretPosition();
+            confirmPasswordField.requestFocus();
+            confirmPasswordField.positionCaret(caretPos);
+        }
 
         eyeToggle2.setIconLiteral(isVisibleConfirmPassword ? "fas-eye" : "fas-eye-slash");
     }
