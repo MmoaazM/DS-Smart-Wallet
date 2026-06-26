@@ -10,18 +10,18 @@ public class PostgresUserRepository implements IuserRepository {
 
     @Override
     public User addUser(User user) {
-
+        System.out.println("PostgresUserRepository addUser");
         return user;
     }
 
     @Override
     public void deleteUserbyid(int id) {
-
+        System.out.println("PostgresUserRepository deleteUserbyid");
     }
 
     @Override
     public void updateUserbyid(int id , User user) {
-
+        System.out.println("PostgresUserRepository updateUserbyid");
     }
 
 
@@ -29,6 +29,7 @@ public class PostgresUserRepository implements IuserRepository {
 
     @Override
     public User getUserByid(int id) {
+        System.out.println("PostgresUserRepository getUserByid");
         return null;
     }
 
@@ -37,6 +38,8 @@ public class PostgresUserRepository implements IuserRepository {
 
     @Override
     public List<User> getUsers() {
+
+        System.out.println("PostgresUserRepository getUsers");
         return List.of();
     }
 }
