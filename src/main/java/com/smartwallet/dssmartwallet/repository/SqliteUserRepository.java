@@ -18,11 +18,12 @@ public class SqliteUserRepository implements IuserRepository {
     }
 
     private void checkStructure()  {
-        String sql_command = "CREATE TABLE IF NOT EXISTS users (" +
-                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "username TEXT NOT NULL UNIQUE, " +
-                "password TEXT NOT NULL, " +
-                "email TEXT NOT NULL" +
+        String sql_command = "CREATE TABLE IF NOT EXISTS User (" +
+                "ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "Email TEXT UNIQUE NOT NULL," +
+                "UserName TEXT NOT NULL," +
+                "Password TEXT NOT NULL," +
+                "deleted_at TEXT DEFAULT NULL"+
                 ");";
 
         try(Connection connection = dbConnection.getConnection())
@@ -41,13 +42,13 @@ public class SqliteUserRepository implements IuserRepository {
     @Override
     public User addUser(User user){
 
-        sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
+        sql = "INSERT INTO User (email, username, password) VALUES (?, ?, ?)";
         try(Connection conn = dbConnection.getConnection();
             PreparedStatement pstatement = conn.prepareStatement(sql))
         {
-            pstatement.setString(1,user.getName());
-            pstatement.setString(2,user.getPassword());
-            pstatement.setString(3,user.getEmail());
+            pstatement.setString(1,user.getEmail());
+            pstatement.setString(2,user.getName());
+            pstatement.setString(3,user.getPassword());
 
             pstatement.execute();
             System.out.println("user added successfully");//to check the adding process
@@ -64,7 +65,7 @@ public class SqliteUserRepository implements IuserRepository {
     @Override
     public void deleteUserbyid(int  id){
 
-        sql = "DELETE FROM users WHERE id = ?";
+        sql = "DELETE FROM User WHERE id = ?";
 
         try (Connection connection = dbConnection.getConnection();
              PreparedStatement pstatement = connection.prepareStatement(sql)) {
@@ -80,14 +81,14 @@ public class SqliteUserRepository implements IuserRepository {
 
     @Override
     public void updateUserbyid(int  id, User user) {
-        String sql = "UPDATE users SET username = ?, password = ?, email = ? WHERE id = ?";
+        String sql = "UPDATE User SET email = ?, username = ?, password = ? WHERE id = ?";
 
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setString(1, user.getName());
-            pstmt.setString(2, user.getPassword());
-            pstmt.setString(3, user.getEmail());
+            pstmt.setString(1, user.getEmail());
+            pstmt.setString(2, user.getName());
+            pstmt.setString(3, user.getPassword());
             pstmt.setInt(4, id);
 
             pstmt.executeUpdate();
@@ -101,7 +102,7 @@ public class SqliteUserRepository implements IuserRepository {
 
     @Override
     public User getUserByid(int user_id) {
-        String sql = "SELECT * FROM users WHERE id = ?";
+        String sql = "SELECT * FROM User WHERE id = ?";
 
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql))
@@ -113,9 +114,9 @@ public class SqliteUserRepository implements IuserRepository {
                 if (rs.next()) {
                     User user1 = new User();
                     user1.setID(String.valueOf(rs.getInt("id")));
+                    user1.setEmail(rs.getString("email"));
                     user1.setName(rs.getString("username"));
                     user1.setPassword(rs.getString("password"));
-                    user1.setEmail(rs.getString("email"));
                     System.out.println(user1);
                     return user1;
                 }
@@ -128,7 +129,7 @@ public class SqliteUserRepository implements IuserRepository {
 
     @Override
     public User getUserByEmail(String userEmail){
-        String sql = "SELECT * FROM users WHERE email = ?";
+        String sql = "SELECT * FROM User WHERE email = ?";
 
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql))
@@ -157,7 +158,7 @@ public class SqliteUserRepository implements IuserRepository {
     @Override
     public List<User> getUsers() {
         List<User> userList = new ArrayList<>();
-        String sql = "SELECT * FROM users";
+        String sql = "SELECT * FROM User";
 
         try (Connection conn = dbConnection.getConnection();
              Statement stmt = conn.createStatement();
@@ -166,9 +167,9 @@ public class SqliteUserRepository implements IuserRepository {
             while (rs.next()) {
                 User user = new User();
                 user.setID(String.valueOf(rs.getInt("id")));
+                user.setEmail(rs.getString("email"));
                 user.setName(rs.getString("username"));
                 user.setPassword(rs.getString("password"));
-                user.setEmail(rs.getString("email"));
                 userList.add(user);
             }
         } catch (SQLException e) {
