@@ -4,31 +4,42 @@ import java.sql.SQLException;
 
 public class UserRepositoryFactory {
 
-    private static volatile IuserRepository userRepository;
+    private static volatile IuserRepository sqliteInstance;
+    private static volatile IuserRepository postgresInstance;
 
-    public static IuserRepository getUserRepository(DBtype curr_db) throws SQLException {
 
-        if (userRepository == null) {
+    public static IuserRepository getUserRepository(DBtype type) throws SQLException {
 
-            synchronized (UserRepositoryFactory.class) {
+        DBconncection dbConn = DBfactory.createConnection(type);
 
-                if (userRepository == null) {
+        if (type == DBtype.SQLITE) {
 
-                    DBconncection dbConn = DBfactory.createConnection(curr_db);
+            if (sqliteInstance == null) {
+                synchronized (UserRepositoryFactory.class) {
 
-                    if (dbConn instanceof SqliteConnection) {
-                        userRepository = new SqliteUserRepository(dbConn);
-                        System.out.println(" Running on SQLite Repository!");
-
-                    } else if (dbConn instanceof PostgresConnection) {
-                        userRepository = new PostgresUserRepository(dbConn);
-                        System.out.println(" Running on PostgreSQL Repository!");
+                    if (sqliteInstance == null) {
+                        sqliteInstance = new SqliteUserRepository(dbConn);
                     }
-
                 }
             }
+            return sqliteInstance;
         }
-        return userRepository;
+        else if (type == DBtype.POSTGRESQL) {
+            if (postgresInstance == null) {
+                synchronized (UserRepositoryFactory.class) {
+                    if (postgresInstance == null) {
+                        postgresInstance = new PostgresUserRepository(dbConn);
+                    }
+                }
+            }
+            return postgresInstance;
+        }
+        throw new IllegalArgumentException("Unknown Database Type!");
     }
 
 }
+
+
+
+
+

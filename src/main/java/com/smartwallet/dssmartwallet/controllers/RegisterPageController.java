@@ -104,7 +104,22 @@ public class RegisterPageController implements Initializable {
         try{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/LoginPage.fxml"));
             Stage stage = (Stage)nameField.getScene().getWindow();
+            boolean wasMaximized = stage.isMaximized();
+            double width = stage.getWidth();
+            double height = stage.getHeight();
+            double x = stage.getX();
+            double y = stage.getY();
+
             stage.setScene(new Scene(loader.load()));
+
+            // Restore
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.setX(x);
+            stage.setY(y);
+            if (wasMaximized) {
+                stage.setMaximized(true);
+            }
             stage.show();
 
         }catch(IOException e){
@@ -116,7 +131,22 @@ public class RegisterPageController implements Initializable {
         try{
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/LoginPage.fxml"));
             Stage stage = (Stage)nameField.getScene().getWindow();
+            boolean wasMaximized = stage.isMaximized();
+            double width = stage.getWidth();
+            double height = stage.getHeight();
+            double x = stage.getX();
+            double y = stage.getY();
+
             stage.setScene(new Scene(loader.load()));
+
+            // Restore
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.setX(x);
+            stage.setY(y);
+            if (wasMaximized) {
+                stage.setMaximized(true);
+            }
             stage.show();
 
         }catch(IOException e){
@@ -132,6 +162,18 @@ public class RegisterPageController implements Initializable {
         toggledPassword.setVisible(isVisiblePassword);
         toggledPassword.setManaged(isVisiblePassword);
 
+        if (isVisiblePassword) {
+            // لما ننتقل للحقل المكشوف
+            int caretPos = passwordField.getCaretPosition();
+            toggledPassword.requestFocus();
+            toggledPassword.positionCaret(caretPos);
+        } else {
+            // لما نرجع للحقل المخفي
+            int caretPos = toggledPassword.getCaretPosition();
+            passwordField.requestFocus();
+            passwordField.positionCaret(caretPos);
+        }
+
         eyeToggle1.setIconLiteral(isVisiblePassword ? "fas-eye" : "fas-eye-slash" );
     }
 
@@ -142,6 +184,18 @@ public class RegisterPageController implements Initializable {
         confirmPasswordField.setManaged(!isVisibleConfirmPassword);
         toggledConfirmPassword.setVisible(isVisibleConfirmPassword);
         toggledConfirmPassword.setManaged(isVisibleConfirmPassword);
+
+        if (isVisibleConfirmPassword) {
+            // لما ننتقل للحقل المكشوف
+            int caretPos = confirmPasswordField.getCaretPosition();
+            toggledConfirmPassword.requestFocus();
+            toggledConfirmPassword.positionCaret(caretPos);
+        } else {
+            // لما نرجع للحقل المخفي
+            int caretPos = toggledConfirmPassword.getCaretPosition();
+            confirmPasswordField.requestFocus();
+            confirmPasswordField.positionCaret(caretPos);
+        }
 
         eyeToggle2.setIconLiteral(isVisibleConfirmPassword ? "fas-eye" : "fas-eye-slash");
     }
