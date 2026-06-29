@@ -65,7 +65,7 @@ public class SqliteUserRepository implements IuserRepository {
     @Override
     public void deleteUserbyid(int  id){
 
-        sql = "DELETE FROM User WHERE id = ?";
+        sql = "UPDATE User SET deleted_at=datetime('now') WHERE ID = ?";
 
         try (Connection connection = dbConnection.getConnection();
              PreparedStatement pstatement = connection.prepareStatement(sql)) {
@@ -81,7 +81,7 @@ public class SqliteUserRepository implements IuserRepository {
 
     @Override
     public void updateUserbyid(int  id, User user) {
-        String sql = "UPDATE User SET email = ?, username = ?, password = ? WHERE id = ?";
+        String sql = "UPDATE User SET email = ?, username = ?, password = ? WHERE id = ? AND deleted_at IS NULL";
 
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -102,7 +102,7 @@ public class SqliteUserRepository implements IuserRepository {
 
     @Override
     public User getUserByid(int user_id) {
-        String sql = "SELECT * FROM User WHERE id = ?";
+        String sql = "SELECT * FROM User WHERE id = ? AND deleted_at IS NULL";
 
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql))
@@ -129,7 +129,7 @@ public class SqliteUserRepository implements IuserRepository {
 
     @Override
     public User getUserByEmail(String userEmail){
-        String sql = "SELECT * FROM User WHERE email = ?";
+        String sql = "SELECT * FROM User WHERE email = ? AND deleted_at IS NULL";
 
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql))
@@ -158,7 +158,7 @@ public class SqliteUserRepository implements IuserRepository {
     @Override
     public List<User> getUsers() {
         List<User> userList = new ArrayList<>();
-        String sql = "SELECT * FROM User";
+        String sql = "SELECT * FROM User WHERE deleted_at IS NULL";
 
         try (Connection conn = dbConnection.getConnection();
              Statement stmt = conn.createStatement();
