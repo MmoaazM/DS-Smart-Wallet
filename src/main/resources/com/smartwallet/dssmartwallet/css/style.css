@@ -72,9 +72,9 @@
     -fx-min-height: 44px;
 }
 
-.input-wrapper:focused-within {
-    -fx-border-color: #3b35c3;
-}
+/*.input-wrapper:focused-within {*/
+/*    -fx-border-color: #3b35c3;*/
+/*}*/
 
 /* ── Borderless text/password field inside the wrapper ── */
 .input-field-bare {
