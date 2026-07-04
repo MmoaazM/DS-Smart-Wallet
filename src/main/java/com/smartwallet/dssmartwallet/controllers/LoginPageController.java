@@ -157,7 +157,7 @@ public class LoginPageController implements Initializable {
 
     private void navigateToHome(){
         try{
-            FXMLLoader loader= new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/RegisterPage.fxml"));   /// should be changed in the future
+            FXMLLoader loader= new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/HomePage.fxml"));
             Stage stage= (Stage) emailField.getScene().getWindow();
             boolean wasMaximized = stage.isMaximized();
             double width = stage.getWidth();

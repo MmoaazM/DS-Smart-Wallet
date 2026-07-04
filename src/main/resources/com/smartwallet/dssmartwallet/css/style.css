@@ -195,3 +195,295 @@
     -fx-background-color: #e2e4f4;
     -fx-border-color: #3b35c3;
 }
+
+/* ═══════════════════════════════════════════
+   Dashboard Theme
+   ═══════════════════════════════════════════ */
+
+/* ── Header bar ── */
+.header-bar {
+    -fx-background-color: #eef0f8;
+}
+
+.avatar-circle {
+    -fx-background-color: #3b35c3;
+    -fx-background-radius: 50%;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+}
+
+.app-title-small {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e1b5e;
+}
+
+.bell-icon-btn {
+    -fx-background-color: white;
+    -fx-background-radius: 50%;
+    -fx-min-width: 38px;
+    -fx-min-height: 38px;
+    -fx-max-width: 38px;
+    -fx-max-height: 38px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);
+}
+
+.bell-icon-btn:hover {
+    -fx-background-color: #f0f2fa;
+}
+
+/* ── Scroll containers ── */
+.dashboard-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.dashboard-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.dashboard-content {
+    -fx-background-color: transparent;
+}
+
+.cards-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.cards-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ── Balance card ── */
+.balance-card {
+    -fx-background-color: linear-gradient(to bottom right, #4b3fd6, #2a2394);
+    -fx-background-radius: 20px;
+    -fx-padding: 24px;
+    -fx-effect: dropshadow(gaussian, rgba(43,35,148,0.35), 20, 0, 0, 8);
+}
+
+.balance-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.75);
+    -fx-letter-spacing: 1;
+}
+
+.balance-wallet-icon {
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-background-radius: 10px;
+    -fx-min-width: 34px;
+    -fx-min-height: 34px;
+    -fx-max-width: 34px;
+    -fx-max-height: 34px;
+}
+
+.balance-amount-whole {
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 6 0 0 0;
+}
+
+.balance-amount-decimal {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.75);
+}
+
+.balance-badge {
+    -fx-background-color: rgba(46,125,50,0.55);
+    -fx-background-radius: 20px;
+    -fx-padding: 4 10 4 8;
+}
+
+.balance-badge-text {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.balance-compare-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.75);
+}
+
+/* ── Quick action buttons ── */
+.quick-action-btn {
+    -fx-background-color: #e4e6fb;
+    -fx-background-radius: 14px;
+    -fx-min-width: 58px;
+    -fx-min-height: 58px;
+    -fx-max-width: 58px;
+    -fx-max-height: 58px;
+    -fx-cursor: hand;
+}
+
+.quick-action-btn:hover {
+    -fx-background-color: #d5d8f6;
+}
+
+.quick-action-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #3a3a55;
+    -fx-font-weight: bold;
+}
+
+/* ── Section headers ── */
+.section-header-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e1b5e;
+}
+
+.section-header-link {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3b35c3;
+    -fx-cursor: hand;
+}
+
+/* ── Cards ── */
+.card-view-primary {
+    -fx-background-color: linear-gradient(to bottom right, #262a3d, #14161f);
+    -fx-background-radius: 18px;
+    -fx-padding: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 14, 0, 0, 6);
+}
+
+.card-view-secondary {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 18px;
+    -fx-padding: 18px;
+    -fx-border-color: #2e7d5f;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1.5px;
+}
+
+.card-primary-badge {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.55);
+    -fx-letter-spacing: 1;
+}
+
+.card-secondary-badge {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e7d5f;
+    -fx-letter-spacing: 1;
+}
+
+.card-number-text {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 10 0 10 0;
+}
+
+.card-number-text-dark {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e1b5e;
+    -fx-padding: 10 0 10 0;
+}
+
+.card-holder-text {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.7);
+    -fx-letter-spacing: 0.5;
+}
+
+.card-holder-text-dark {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5a5a7a;
+    -fx-letter-spacing: 0.5;
+}
+
+.card-brand-dot-red {
+    -fx-fill: #eb5757;
+    -fx-opacity: 0.9;
+}
+
+.card-brand-dot-green {
+    -fx-fill: #2ecc9a;
+    -fx-opacity: 0.9;
+}
+
+/* ── Transactions ── */
+.transaction-row {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.transaction-row:hover {
+    -fx-background-color: #f7f8fd;
+}
+
+.transaction-icon-circle {
+    -fx-background-color: #eef0fa;
+    -fx-background-radius: 50%;
+    -fx-min-width: 42px;
+    -fx-min-height: 42px;
+    -fx-max-width: 42px;
+    -fx-max-height: 42px;
+}
+
+.transaction-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e1b5e;
+}
+
+.transaction-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8888a8;
+}
+
+.transaction-amount-positive {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e7d32;
+}
+
+.transaction-amount-negative {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d32f2f;
+}
+
+.transaction-status-badge {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2e7d32;
+    -fx-background-color: #e3f3e4;
+    -fx-background-radius: 10px;
+    -fx-padding: 2 8 2 8;
+}
+
+/* ── Bottom nav bar ── */
+.bottom-nav-bar {
+    -fx-background-color: white;
+    -fx-padding: 12 0 16 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0, 0, -3);
+}
+
+.nav-icon-btn {
+    -fx-cursor: hand;
+    -fx-padding: 6 0 6 0;
+}
+
+.nav-icon-btn-active {
+    -fx-cursor: hand;
+    -fx-padding: 6 0 6 0;
+    -fx-background-color: #eef0fa;
+    -fx-background-radius: 10px;
+}
