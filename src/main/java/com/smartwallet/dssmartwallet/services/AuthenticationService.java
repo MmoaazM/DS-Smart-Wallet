@@ -1,7 +1,7 @@
 package com.smartwallet.dssmartwallet.services;
 
 import com.smartwallet.dssmartwallet.models.User;
-import com.smartwallet.dssmartwallet.repository.IuserRepository;
+import com.smartwallet.dssmartwallet.repository.UserRepo.IuserRepository;
 import org.mindrot.jbcrypt.BCrypt;
 public class AuthenticationService {
     /// attributes

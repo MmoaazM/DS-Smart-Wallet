@@ -1,7 +1,6 @@
-package com.smartwallet.dssmartwallet.repository;
+package com.smartwallet.dssmartwallet.repository.UserRepo;
 import com.smartwallet.dssmartwallet.models.User;
 
-import java.sql.SQLException;
 import java.util.List;
 
 public interface IuserRepository {
