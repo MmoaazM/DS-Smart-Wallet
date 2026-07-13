@@ -9,5 +9,4 @@ public interface ITransactionsRepository {
     Transactions getTransactionById(int transactionId);
     List<Transactions> getUserTransactions(int userId);
     List<Transactions> getCardTransactions(int cardId);
-    void deleteTransaction(int transactionId);
 }
