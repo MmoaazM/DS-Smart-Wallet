@@ -3,7 +3,7 @@ package com.smartwallet.dssmartwallet.controllers;
 import com.smartwallet.dssmartwallet.repository.RepositoryException;
 import com.smartwallet.dssmartwallet.repository.SqliteConnection;
 import com.smartwallet.dssmartwallet.repository.UserRepo.SqliteUserRepository;
-import com.smartwallet.dssmartwallet.services.AuthenticationService;
+import com.smartwallet.dssmartwallet.services.LoginPageService.AuthenticationService;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -19,7 +19,6 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 public class RegisterPageController implements Initializable {

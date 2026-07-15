@@ -1,4 +1,4 @@
-package com.smartwallet.dssmartwallet.services;
+package com.smartwallet.dssmartwallet.services.LoginPageService;
 
 import com.smartwallet.dssmartwallet.models.User;
 import com.smartwallet.dssmartwallet.repository.UserRepo.IuserRepository;
