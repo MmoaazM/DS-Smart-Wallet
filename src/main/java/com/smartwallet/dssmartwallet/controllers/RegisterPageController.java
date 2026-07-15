@@ -1,5 +1,6 @@
 package com.smartwallet.dssmartwallet.controllers;
 
+import com.smartwallet.dssmartwallet.repository.RepositoryException;
 import com.smartwallet.dssmartwallet.repository.SqliteConnection;
 import com.smartwallet.dssmartwallet.repository.UserRepo.SqliteUserRepository;
 import com.smartwallet.dssmartwallet.services.AuthenticationService;
@@ -44,7 +45,7 @@ public class RegisterPageController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         try {
             authService=new AuthenticationService(new SqliteUserRepository(new SqliteConnection()));
-        } catch (SQLException e) {
+        } catch (RepositoryException e) {
             throw new RuntimeException(e);
         }
 
