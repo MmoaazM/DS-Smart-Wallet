@@ -54,13 +54,13 @@ public class SQLiteCardRepo implements ICardRepository{
     }
 
     @Override
-    public HashMap<String, Card> getUserCards(String userId) {
+    public HashMap<String, Card> getUserCards(int userId) {
         HashMap<String, Card> cards = new HashMap<>();
         String sql = "SELECT * FROM Card WHERE user_id = ? AND deleted_at IS NULL";
         try (Connection conn = dBconnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setInt(1, Integer.parseInt(userId));
+            pstmt.setInt(1, Integer.parseInt(String.valueOf(userId)));
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     Card card = mapRow(rs);

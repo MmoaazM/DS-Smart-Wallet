@@ -6,7 +6,7 @@ import java.util.HashMap;
 
 public interface ICardRepository {
     Card getCardById(int cardId);
-    HashMap<String,Card> getUserCards(String userId);
+    HashMap<String,Card> getUserCards(int userId);
     void deleteCard(int cardId);
     void updateCard(int cardId,Card newCard);
     void addCard(Card card);
