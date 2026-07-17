@@ -13,11 +13,14 @@ public class AuthenticationService {
     }
 
     /// login
-    public boolean login(String email,String password) {
+    public User login(String email,String password) {
         User user = repo.getUserByEmail(email);
-        if(user == null) return false;
+        if(user == null) return null;
 
-        return BCrypt.checkpw(password,user.getPassword());
+        if(!BCrypt.checkpw(password,user.getPassword())){
+            return null;
+        }
+        return user;
     }
 
     /// register

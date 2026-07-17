@@ -2,6 +2,7 @@ package com.smartwallet.dssmartwallet.controllers;
 
 import com.smartwallet.dssmartwallet.models.Card;
 import com.smartwallet.dssmartwallet.models.Transactions;
+import com.smartwallet.dssmartwallet.models.User;
 import com.smartwallet.dssmartwallet.models.Wallet;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -59,9 +60,15 @@ public class HomePageController implements Initializable {
     private List<Transactions> recentTransactions;
 
     private static final int CURRENT_USER_ID = 1;
+    private User currentUser;
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        bindActions();
+    }
+
+    public void setCurrentUser(User user){
+        this.currentUser=user;
         loadWalletData();
         loadCards();
         loadTransactions();
@@ -69,8 +76,6 @@ public class HomePageController implements Initializable {
         renderBalance();
         renderCards();
         renderTransactions();
-
-        bindActions();
     }
 
     /// ------------------------------------------ Data loading (placeholder) -------------------------------------------
