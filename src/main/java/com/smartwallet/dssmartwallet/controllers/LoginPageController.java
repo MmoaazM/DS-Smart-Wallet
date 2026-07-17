@@ -1,6 +1,7 @@
 package com.smartwallet.dssmartwallet.controllers;
 
 import com.smartwallet.dssmartwallet.repository.RepositoryException;
+import com.smartwallet.dssmartwallet.models.User;
 import com.smartwallet.dssmartwallet.repository.SqliteConnection;
 import com.smartwallet.dssmartwallet.repository.UserRepo.SqliteUserRepository;
 import com.smartwallet.dssmartwallet.services.AuthenticationService;
@@ -8,6 +9,7 @@ import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -37,6 +39,7 @@ public class LoginPageController implements Initializable {
 
     @FXML private TextField toggledPassword;
     private boolean isVisible=false;
+    private User loggedInUser;
 
 
     @Override
@@ -69,10 +72,12 @@ public class LoginPageController implements Initializable {
             return;
         }
 
-        if(!AuthService.login(email,password)){
+        User user=AuthService.login(email,password);
+        if(user==null){
             showStatus("Sign in Failed , Email or Password is incorrect",false);
             return ;
         }
+        loggedInUser=user;
 
         showStatus("Login Successfully ...",true);
         loginBtn.setDisable(true);
@@ -157,28 +162,24 @@ public class LoginPageController implements Initializable {
     }
 
     private void navigateToHome(){
-        try{
-            FXMLLoader loader= new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/HomePage.fxml"));
-            Stage stage= (Stage) emailField.getScene().getWindow();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/smartwallet/dssmartwallet/views/HomePage.fxml"));
+            Parent root = loader.load();               // initialize() runs here
+
+            HomePageController homeController = loader.getController();
+            homeController.setCurrentUser(loggedInUser); // inject after load, before showing
+
+            Stage stage = (Stage) emailField.getScene().getWindow();
             boolean wasMaximized = stage.isMaximized();
-            double width = stage.getWidth();
-            double height = stage.getHeight();
-            double x = stage.getX();
-            double y = stage.getY();
+            double width = stage.getWidth(), height = stage.getHeight(), x = stage.getX(), y = stage.getY();
 
-            stage.setScene(new Scene(loader.load()));
+            stage.setScene(new Scene(root));
 
-            // Restore
-            stage.setWidth(width);
-            stage.setHeight(height);
-            stage.setX(x);
-            stage.setY(y);
-            if (wasMaximized) {
-                stage.setMaximized(true);
-            }
+            stage.setWidth(width); stage.setHeight(height); stage.setX(x); stage.setY(y);
+            if (wasMaximized) stage.setMaximized(true);
             stage.show();
 
-        }catch (IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
