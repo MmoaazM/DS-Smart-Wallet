@@ -115,7 +115,7 @@ public class SqliteUserRepository implements IuserRepository {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     User user1 = new User();
-                    user1.setID(String.valueOf(rs.getInt("id")));
+                    user1.setID(rs.getInt("id"));
                     user1.setEmail(rs.getString("email"));
                     user1.setName(rs.getString("username"));
                     user1.setPassword(rs.getString("password"));
@@ -141,7 +141,7 @@ public class SqliteUserRepository implements IuserRepository {
             try (ResultSet rs = pstmt.executeQuery()){
                 if(rs.next()){
                     User returnedUser=new User();
-                    returnedUser.setID(String.valueOf(rs.getInt("id")));
+                    returnedUser.setID(rs.getInt("id"));
                     returnedUser.setEmail(userEmail);
                     returnedUser.setName(String.valueOf(rs.getString("username")));
                     returnedUser.setPassword(String.valueOf(rs.getString("password")));
@@ -168,7 +168,7 @@ public class SqliteUserRepository implements IuserRepository {
 
             while (rs.next()) {
                 User user = new User();
-                user.setID(String.valueOf(rs.getInt("id")));
+                user.setID(rs.getInt("id"));
                 user.setEmail(rs.getString("email"));
                 user.setName(rs.getString("username"));
                 user.setPassword(rs.getString("password"));
