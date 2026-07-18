@@ -18,6 +18,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
 
@@ -43,7 +44,7 @@ public class RegisterPageController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
-            authService=new AuthenticationService(new SqliteUserRepository(new SqliteConnection()));
+            authService=new AuthenticationService(new SqliteUserRepository((Connection) new SqliteConnection()));
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

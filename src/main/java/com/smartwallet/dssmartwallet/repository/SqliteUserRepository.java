@@ -8,13 +8,15 @@ import java.util.List;
 
 public class SqliteUserRepository implements IuserRepository {
 
-    private final DBconncection dbConnection;
+    private final Connection dbConnection;
     private String sql;
 
 
-    public SqliteUserRepository(DBconncection sqliteConn) throws SQLException {
+    public SqliteUserRepository(Connection sqliteConn) throws SQLException {
         this.dbConnection = sqliteConn;
         checkStructure();
+        String dbType = dbConnection.getMetaData().getDatabaseProductName();
+        System.out.println("ℹ️ Connected successfully to: " + dbType);
     }
 
     private void checkStructure()  {
@@ -25,9 +27,9 @@ public class SqliteUserRepository implements IuserRepository {
                 "email TEXT NOT NULL" +
                 ");";
 
-        try(Connection connection = dbConnection.getConnection())
+        try
         {
-        Statement statement = connection.createStatement();
+        Statement statement = dbConnection.createStatement();
         statement.execute(sql_command);
         }
         catch (SQLException e)
@@ -42,8 +44,7 @@ public class SqliteUserRepository implements IuserRepository {
     public User addUser(User user){
 
         sql = "INSERT INTO users (username, password, email) VALUES (?, ?, ?)";
-        try(Connection conn = dbConnection.getConnection();
-            PreparedStatement pstatement = conn.prepareStatement(sql))
+        try(PreparedStatement pstatement = dbConnection.prepareStatement(sql))
         {
             pstatement.setString(1,user.getName());
             pstatement.setString(2,user.getPassword());
@@ -66,8 +67,7 @@ public class SqliteUserRepository implements IuserRepository {
 
         sql = "DELETE FROM users WHERE id = ?";
 
-        try (Connection connection = dbConnection.getConnection();
-             PreparedStatement pstatement = connection.prepareStatement(sql)) {
+        try (PreparedStatement pstatement = dbConnection.prepareStatement(sql)) {
             pstatement.setInt(1, id);
             pstatement.executeUpdate();
             System.out.println("user deleted successfully");
@@ -82,8 +82,7 @@ public class SqliteUserRepository implements IuserRepository {
     public void updateUserbyid(int  id, User user) {
         String sql = "UPDATE users SET username = ?, password = ?, email = ? WHERE id = ?";
 
-        try (Connection conn = dbConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement pstmt = dbConnection.prepareStatement(sql)) {
 
             pstmt.setString(1, user.getName());
             pstmt.setString(2, user.getPassword());
@@ -103,8 +102,7 @@ public class SqliteUserRepository implements IuserRepository {
     public User getUserByid(int user_id) {
         String sql = "SELECT * FROM users WHERE id = ?";
 
-        try (Connection conn = dbConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql))
+        try (PreparedStatement pstmt = dbConnection.prepareStatement(sql))
 
         {
 
@@ -130,8 +128,7 @@ public class SqliteUserRepository implements IuserRepository {
     public User getUserByEmail(String userEmail){
         String sql = "SELECT * FROM users WHERE email = ?";
 
-        try (Connection conn = dbConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql))
+        try (PreparedStatement pstmt = dbConnection.prepareStatement(sql))
         {
             pstmt.setString(1,userEmail);
 
@@ -159,8 +156,7 @@ public class SqliteUserRepository implements IuserRepository {
         List<User> userList = new ArrayList<>();
         String sql = "SELECT * FROM users";
 
-        try (Connection conn = dbConnection.getConnection();
-             Statement stmt = conn.createStatement();
+        try (Statement stmt = dbConnection.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {

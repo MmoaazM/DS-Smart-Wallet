@@ -1,5 +1,6 @@
 package com.smartwallet.dssmartwallet.repository;
 
+import java.sql.Connection;
 import java.sql.SQLException;
 
 public class UserRepositoryFactory {
@@ -10,7 +11,7 @@ public class UserRepositoryFactory {
 
     public static IuserRepository getUserRepository(DBtype type) throws SQLException {
 
-        DBconncection dbConn = DBfactory.createConnection(type);
+        Connection dbConn = DBfactory.createConnection(type);
 
         if (type == DBtype.SQLITE) {
 
@@ -28,7 +29,7 @@ public class UserRepositoryFactory {
             if (postgresInstance == null) {
                 synchronized (UserRepositoryFactory.class) {
                     if (postgresInstance == null) {
-                        postgresInstance = new PostgresUserRepository(dbConn);
+                        postgresInstance = new PostgresUserRepository( dbConn);
                     }
                 }
             }

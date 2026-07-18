@@ -72,9 +72,9 @@
     -fx-min-height: 44px;
 }
 
-.input-wrapper:focused-within {
-    -fx-border-color: #3b35c3;
-}
+/*.input-wrapper:focused-within {*/
+/*    -fx-border-color: #3b35c3;*/
+/*}*/
 
 /* ── Borderless text/password field inside the wrapper ── */
 .input-field-bare {
@@ -120,9 +120,9 @@
     -fx-background-color: #3b35c3;
 }
 
-.signin-button:pressed {
-    -fx-background-color: #221d8a;
-}
+/*.signin-button:pressed {*/
+/*    -fx-background-color: #221d8a;*/
+/*}*/
 
 /* ── OR CONTINUE WITH label ── */
 .divider-label {
