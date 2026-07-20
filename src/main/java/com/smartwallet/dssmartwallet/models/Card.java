@@ -3,13 +3,13 @@ package com.smartwallet.dssmartwallet.models;
 public class Card {
     private int cardID;
     private int userID;
-    private short lastFourDigits;
+    private String Digits;
     private String type;
 
-    public Card(int cardID, int userID, short lastFourDigits, String type) {
+    public Card(int cardID, int userID, String Digits, String type) {
         this.cardID = cardID;
         this.userID = userID;
-        this.lastFourDigits = lastFourDigits;
+        this.Digits = Digits;
         this.type = type;
     }
 
@@ -29,12 +29,12 @@ public class Card {
         this.userID = userID;
     }
 
-    public short getLastFourDigits() {
-        return lastFourDigits;
+    public String getDigits() {
+        return Digits;
     }
 
-    public void setLastFourDigits(short lastFourDigits) {
-        this.lastFourDigits = lastFourDigits;
+    public void setDigits(String Digits) {
+        this.Digits = Digits;
     }
 
     public String getType() {

@@ -1,6 +1,8 @@
-package com.smartwallet.dssmartwallet.repository;
+package com.smartwallet.dssmartwallet.repository.UserRepo;
 
 import com.smartwallet.dssmartwallet.models.User;
+import com.smartwallet.dssmartwallet.repository.DBconncection;
+import com.smartwallet.dssmartwallet.repository.RepositoryException;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -12,7 +14,7 @@ public class SqliteUserRepository implements IuserRepository {
     private String sql;
 
 
-    public SqliteUserRepository(DBconncection sqliteConn) throws SQLException {
+    public SqliteUserRepository(DBconncection sqliteConn) {
         this.dbConnection = sqliteConn;
         checkStructure();
     }
@@ -44,7 +46,7 @@ public class SqliteUserRepository implements IuserRepository {
 
         sql = "INSERT INTO User (email, username, password) VALUES (?, ?, ?)";
         try(Connection conn = dbConnection.getConnection();
-            PreparedStatement pstatement = conn.prepareStatement(sql))
+            PreparedStatement pstatement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS))
         {
             pstatement.setString(1,user.getEmail());
             pstatement.setString(2,user.getName());
@@ -56,7 +58,7 @@ public class SqliteUserRepository implements IuserRepository {
         }
         catch (SQLException e)
         {
-            System.err.println(" Error updating user: " + e.getMessage());
+            throw new RepositoryException("Can't Add User",e);
         }
 
         return user;
@@ -75,7 +77,7 @@ public class SqliteUserRepository implements IuserRepository {
 
         } catch (SQLException e) {
 
-            System.out.println("error deleting user" + e.getMessage());
+            throw new RepositoryException("Can't delete User",e);
         }
     }
 
@@ -94,7 +96,7 @@ public class SqliteUserRepository implements IuserRepository {
             pstmt.executeUpdate();
             System.out.println("✅ User updated successfully!");
         } catch (SQLException e) {
-            System.err.println("❌ Error updating user: " + e.getMessage());
+            throw new RepositoryException("Can't update User",e);
         }
     }
 
@@ -122,7 +124,7 @@ public class SqliteUserRepository implements IuserRepository {
                 }
             }
         } catch (SQLException e) {
-            System.err.println("❌ Error fetching user by ID: " + e.getMessage());
+            throw new RepositoryException("Can't fetch User"+user_id,e);
         }
         return null;
     }
@@ -148,8 +150,8 @@ public class SqliteUserRepository implements IuserRepository {
                 }
 
             }
-        }catch (SQLException e){
-            System.err.println("Error fetching user by ID: " + e.getMessage());
+        }catch (SQLException e) {
+            throw new RepositoryException("Can't find User" + userEmail, e);
         }
         return null;
     }
@@ -173,7 +175,7 @@ public class SqliteUserRepository implements IuserRepository {
                 userList.add(user);
             }
         } catch (SQLException e) {
-            System.err.println(" Error fetching users list: " + e.getMessage());
+            throw new RepositoryException("Can't fetch User lists",e);
         }
         System.out.println("fetching users successfully");
         return userList;

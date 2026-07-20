@@ -1,4 +1,8 @@
-package com.smartwallet.dssmartwallet.repository;
+package com.smartwallet.dssmartwallet.repository.UserRepo;
+
+import com.smartwallet.dssmartwallet.repository.DBconncection;
+import com.smartwallet.dssmartwallet.repository.DBfactory;
+import com.smartwallet.dssmartwallet.repository.DBtype;
 
 import java.sql.SQLException;
 

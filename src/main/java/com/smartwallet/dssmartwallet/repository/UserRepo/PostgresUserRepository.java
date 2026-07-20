@@ -1,6 +1,7 @@
-package com.smartwallet.dssmartwallet.repository;
+package com.smartwallet.dssmartwallet.repository.UserRepo;
 
 import com.smartwallet.dssmartwallet.models.User;
+import com.smartwallet.dssmartwallet.repository.DBconncection;
 
 import java.util.List;
 

@@ -1,12 +1,5 @@
 package com.smartwallet.dssmartwallet;
 
-import com.smartwallet.dssmartwallet.models.User;
-import com.smartwallet.dssmartwallet.repository.DBtype;
-import com.smartwallet.dssmartwallet.repository.IuserRepository;
-import com.smartwallet.dssmartwallet.repository.SqliteUserRepository;
-import com.smartwallet.dssmartwallet.repository.UserRepositoryFactory;
-import com.smartwallet.dssmartwallet.models.User;
-import com.smartwallet.dssmartwallet.repository.*;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
