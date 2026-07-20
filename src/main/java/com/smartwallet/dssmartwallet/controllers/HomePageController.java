@@ -55,12 +55,13 @@ public class HomePageController implements Initializable {
 
     /// TODO: replace with real repositories (IwalletRepository / IcardRepository / ItransactionRepository)
     /// once the DB layer for Wallet / Card / Transactions is ready (same pattern used for IuserRepository).
+    private User currentUser;
     private Wallet currentWallet;
     private List<Card> userCards;
     private List<Transactions> recentTransactions;
 
-    private static final int CURRENT_USER_ID = 1;
-    private User currentUser;
+    // private static final int CURRENT_USER_ID = 1;
+
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -81,21 +82,21 @@ public class HomePageController implements Initializable {
     /// ------------------------------------------ Data loading (placeholder) -------------------------------------------
     private void loadWalletData() {
         // Sample data
-        currentWallet = new Wallet(1, CURRENT_USER_ID, 12450.85);
+        currentWallet = new Wallet(1,  Integer.parseInt(currentUser.getID()), 12450.85);
         // currentWallet = walletRepository.getWalletByUserId(CURRENT_USER_ID);
     }
 
     private void loadCards() {
         userCards = new ArrayList<>();
-        userCards.add(new Card(1, CURRENT_USER_ID, (short) 4290, "PRIMARY"));
-        userCards.add(new Card(2, CURRENT_USER_ID, (short) 7731, "VISA"));
+        userCards.add(new Card(1, Integer.parseInt(currentUser.getID()), (short) 4290, "PRIMARY"));
+        userCards.add(new Card(2, Integer.parseInt(currentUser.getID()), (short) 7731, "VISA"));
     }
 
     private void loadTransactions() {
         recentTransactions = new ArrayList<>();
-        recentTransactions.add(new Transactions(1, CURRENT_USER_ID, 1, "purchase", -999.00, "Oct 24, 2023 • 14:20", "Apple Store"));
-        recentTransactions.add(new Transactions(2, CURRENT_USER_ID, 1, "deposit", 4200.00, "Oct 23, 2023 • 09:00", "Salary Deposit"));
-        recentTransactions.add(new Transactions(3, CURRENT_USER_ID, 2, "purchase", -42.50, "Oct 22, 2023 • 19:45", "Blue Ginger Cafe"));
+        recentTransactions.add(new Transactions(1, Integer.parseInt(currentUser.getID()), 1, "purchase", -999.00, "Oct 24, 2023 • 14:20", "Apple Store"));
+        recentTransactions.add(new Transactions(2, Integer.parseInt(currentUser.getID()), 1, "deposit", 4200.00, "Oct 23, 2023 • 09:00", "Salary Deposit"));
+        recentTransactions.add(new Transactions(3, Integer.parseInt(currentUser.getID()), 2, "purchase", -42.50, "Oct 22, 2023 • 19:45", "Blue Ginger Cafe"));
     }
 
     /// ------------------------------------------ Rendering ----------------------------------------------------------
