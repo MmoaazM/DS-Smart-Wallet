@@ -4,6 +4,16 @@ import com.smartwallet.dssmartwallet.models.Card;
 import com.smartwallet.dssmartwallet.models.Transactions;
 import com.smartwallet.dssmartwallet.models.User;
 import com.smartwallet.dssmartwallet.models.Wallet;
+import com.smartwallet.dssmartwallet.repository.CardRepo.ICardRepository;
+import com.smartwallet.dssmartwallet.repository.CardRepo.SQLiteCardRepo;
+import com.smartwallet.dssmartwallet.repository.DBconncection;
+import com.smartwallet.dssmartwallet.repository.DBfactory;
+import com.smartwallet.dssmartwallet.repository.DBtype;
+import com.smartwallet.dssmartwallet.repository.RepositoryException;
+import com.smartwallet.dssmartwallet.repository.TransactionsRepo.ITransactionsRepository;
+import com.smartwallet.dssmartwallet.repository.TransactionsRepo.SQLiteTransactionsRepo;
+import com.smartwallet.dssmartwallet.repository.WalletRepo.IWalletRepository;
+import com.smartwallet.dssmartwallet.repository.WalletRepo.SQLiteWalletRepo;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
@@ -17,8 +27,10 @@ import javafx.scene.shape.Circle;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.net.URL;
+import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -53,19 +65,36 @@ public class HomePageController implements Initializable {
     @FXML private StackPane navCardsBtn;
     @FXML private StackPane navSettingsBtn;
 
-    /// TODO: replace with real repositories (IwalletRepository / IcardRepository / ItransactionRepository)
-    /// once the DB layer for Wallet / Card / Transactions is ready (same pattern used for IuserRepository).
+    /// ── Repositories ──
+    private IWalletRepository walletRepository;
+    private ICardRepository cardRepository;
+    private ITransactionsRepository transactionsRepository;
+
+
+    private static final int RECENT_TRANSACTIONS_LIMIT = 5;
     private User currentUser;
     private Wallet currentWallet;
     private List<Card> userCards;
     private List<Transactions> recentTransactions;
 
-    // private static final int CURRENT_USER_ID = 1;
+
 
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        initRepositories();
         bindActions();
+    }
+
+    private void initRepositories() {
+        try {
+            DBconncection dbConnection = DBfactory.createConnection(DBtype.SQLITE);
+            walletRepository = new SQLiteWalletRepo(dbConnection);
+            cardRepository = new SQLiteCardRepo(dbConnection);
+            transactionsRepository = new SQLiteTransactionsRepo(dbConnection);
+        } catch (SQLException e) {
+            throw new RepositoryException("Couldn't initialize repositories for HomePage", e);
+        }
     }
 
     public void setCurrentUser(User user){
@@ -81,22 +110,29 @@ public class HomePageController implements Initializable {
 
     /// ------------------------------------------ Data loading (placeholder) -------------------------------------------
     private void loadWalletData() {
-        // Sample data
-        currentWallet = new Wallet(1,  Integer.parseInt(currentUser.getID()), 12450.85);
-        // currentWallet = walletRepository.getWalletByUserId(CURRENT_USER_ID);
+        int userId = Integer.parseInt(currentUser.getID());
+        Wallet wallet = walletRepository.getWalletByUserId(userId);
+
+        if (wallet == null) {
+            wallet = walletRepository.addWallet(new Wallet(0, userId, 0.0));
+        }
+        currentWallet = wallet;
     }
 
     private void loadCards() {
-        userCards = new ArrayList<>();
-        userCards.add(new Card(1, Integer.parseInt(currentUser.getID()), (short) 4290, "PRIMARY"));
-        userCards.add(new Card(2, Integer.parseInt(currentUser.getID()), (short) 7731, "VISA"));
+        int userId = Integer.parseInt(currentUser.getID());
+        userCards = new ArrayList<>(cardRepository.getUserCards(String.valueOf(userId)).values());
     }
 
     private void loadTransactions() {
-        recentTransactions = new ArrayList<>();
-        recentTransactions.add(new Transactions(1, Integer.parseInt(currentUser.getID()), 1, "purchase", -999.00, "Oct 24, 2023 • 14:20", "Apple Store"));
-        recentTransactions.add(new Transactions(2, Integer.parseInt(currentUser.getID()), 1, "deposit", 4200.00, "Oct 23, 2023 • 09:00", "Salary Deposit"));
-        recentTransactions.add(new Transactions(3, Integer.parseInt(currentUser.getID()), 2, "purchase", -42.50, "Oct 22, 2023 • 19:45", "Blue Ginger Cafe"));
+        int userId = Integer.parseInt(currentUser.getID());
+        List<Transactions> allTransactions = transactionsRepository.getUserTransactions(userId);
+
+        recentTransactions = allTransactions.stream()
+                .sorted(Comparator.comparing(Transactions::getDoneAt).reversed())
+                .limit(RECENT_TRANSACTIONS_LIMIT)
+                .toList();
+
     }
 
     /// ------------------------------------------ Rendering ----------------------------------------------------------
@@ -150,7 +186,7 @@ public class HomePageController implements Initializable {
         VBox.setVgrow(middleSpacer, javafx.scene.layout.Priority.ALWAYS);
 
         // masked card number
-        Label numberLabel = new Label(String.format("••••  ••••  ••••  %04d", card.getLastFourDigits()));
+        Label numberLabel = new Label(String.format("••••  ••••  ••••  %s", card.getDigits().substring(card.getDigits().length() - 4)));
         numberLabel.getStyleClass().add(isPrimary ? "card-number-text" : "card-number-text-dark");
 
         // bottom row: holder name + brand dots

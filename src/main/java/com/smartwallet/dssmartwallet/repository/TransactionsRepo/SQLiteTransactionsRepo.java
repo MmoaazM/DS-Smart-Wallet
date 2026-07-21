@@ -40,7 +40,7 @@ public class SQLiteTransactionsRepo implements ITransactionsRepository {
 
     @Override
     public Transactions addTransaction(Transactions transaction) {
-        String sql = "INSERT INTO Transactions (user_id, card_id, type, money_amount, done_at, merchant_name) " +
+        String sql = "INSERT INTO Transactions (User_ID, Card_ID, type, MoneyAmount, Done_at, MerchantName) " +
                 "VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = dbConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -115,12 +115,12 @@ public class SQLiteTransactionsRepo implements ITransactionsRepository {
     private Transactions mapRow(ResultSet rs) throws SQLException {
         return new Transactions(
                 rs.getInt("transaction_id"),
-                rs.getInt("user_id"),
-                rs.getInt("card_id"),
+                rs.getInt("User_ID"),
+                rs.getInt("Card_ID"),
                 rs.getString("type"),
-                rs.getDouble("money_amount"),
-                rs.getString("done_at"),
-                rs.getString("merchant_name")
+                rs.getDouble("MoneyAmount"),
+                rs.getString("Done_at"),
+                rs.getString("MerchantName")
         );
     }
 }

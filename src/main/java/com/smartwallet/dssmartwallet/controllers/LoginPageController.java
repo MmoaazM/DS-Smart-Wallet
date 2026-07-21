@@ -1,7 +1,7 @@
 package com.smartwallet.dssmartwallet.controllers;
 
-import com.smartwallet.dssmartwallet.repository.RepositoryException;
 import com.smartwallet.dssmartwallet.models.User;
+import com.smartwallet.dssmartwallet.repository.RepositoryException;
 import com.smartwallet.dssmartwallet.repository.SqliteConnection;
 import com.smartwallet.dssmartwallet.repository.UserRepo.SqliteUserRepository;
 import com.smartwallet.dssmartwallet.services.AuthenticationService;
@@ -22,7 +22,6 @@ import org.kordamp.ikonli.javafx.FontIcon;
 
 import java.io.IOException;
 import java.net.URL;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 
 
