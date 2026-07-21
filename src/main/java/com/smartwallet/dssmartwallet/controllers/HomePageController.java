@@ -194,7 +194,7 @@ public class HomePageController implements Initializable {
         bottomRow.setAlignment(Pos.CENTER_LEFT);
         bottomRow.setSpacing(8);
 
-        Label holderLabel = new Label("ALEX JOHNSON");
+        Label holderLabel = new Label(currentUser.getName() != null ? currentUser.getName().toUpperCase() : "");
         holderLabel.getStyleClass().add(isPrimary ? "card-holder-text" : "card-holder-text-dark");
 
         Region spacerBottom = new Region();
